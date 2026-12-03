@@ -1,7 +1,7 @@
 //! Integration tests for sigmaos-mkinitcpio-archiso.
 
 use mkinitcpio_archiso::{
-    InstallContext, HookError, REQUIRED_HOOKS, hook, parse_mkinitcpio_conf, plan_installs,
+    hook, parse_mkinitcpio_conf, plan_installs, InstallContext, REQUIRED_HOOKS,
 };
 
 #[test]
@@ -88,10 +88,7 @@ fn test_parse_mkinitcpio_conf_arrays() {
 #[test]
 fn test_unknown_hook_is_kept_opaque() {
     // Standard mkinitcpio hooks not in HOOKS_BUILTIN must not error.
-    let ordered = mkinitcpio_archiso::resolve_order(&[
-        "udev".to_string(),
-        "archiso".to_string(),
-    ])
-    .unwrap();
+    let ordered =
+        mkinitcpio_archiso::resolve_order(&["udev".to_string(), "archiso".to_string()]).unwrap();
     assert!(ordered.contains(&"udev".to_string()));
 }

@@ -29,14 +29,65 @@ pub struct Hook {
 /// All built-in hooks (runtime + install) from mkinitcpio-archiso.
 pub static HOOKS: &[Hook] = &[
     // Runtime hooks (upstream hooks/*)
-    Hook { name: "archiso", description: "Archiso live media support", depends: &["udev"], required_modules: &["ahci","sd_mod","sr_mod","usb_storage","uas","nvme","mmc_block","loop"], kind: HookKind::Runtime },
-    Hook { name: "archiso_loop_mnt", description: "Archiso loop device mounting", depends: &["archiso"], required_modules: &["loop"], kind: HookKind::Runtime },
-    Hook { name: "archiso_pxe_common", description: "Archiso PXE common functions", depends: &["archiso"], required_modules: &[], kind: HookKind::Runtime },
-    Hook { name: "archiso_pxe_http", description: "Archiso PXE over HTTP", depends: &["archiso_pxe_common"], required_modules: &[], kind: HookKind::Runtime },
-    Hook { name: "archiso_pxe_nbd", description: "Archiso PXE over NBD", depends: &["archiso_pxe_common"], required_modules: &["nbd"], kind: HookKind::Runtime },
-    Hook { name: "archiso_pxe_nfs", description: "Archiso PXE over NFS", depends: &["archiso_pxe_common"], required_modules: &[], kind: HookKind::Runtime },
+    Hook {
+        name: "archiso",
+        description: "Archiso live media support",
+        depends: &["udev"],
+        required_modules: &[
+            "ahci",
+            "sd_mod",
+            "sr_mod",
+            "usb_storage",
+            "uas",
+            "nvme",
+            "mmc_block",
+            "loop",
+        ],
+        kind: HookKind::Runtime,
+    },
+    Hook {
+        name: "archiso_loop_mnt",
+        description: "Archiso loop device mounting",
+        depends: &["archiso"],
+        required_modules: &["loop"],
+        kind: HookKind::Runtime,
+    },
+    Hook {
+        name: "archiso_pxe_common",
+        description: "Archiso PXE common functions",
+        depends: &["archiso"],
+        required_modules: &[],
+        kind: HookKind::Runtime,
+    },
+    Hook {
+        name: "archiso_pxe_http",
+        description: "Archiso PXE over HTTP",
+        depends: &["archiso_pxe_common"],
+        required_modules: &[],
+        kind: HookKind::Runtime,
+    },
+    Hook {
+        name: "archiso_pxe_nbd",
+        description: "Archiso PXE over NBD",
+        depends: &["archiso_pxe_common"],
+        required_modules: &["nbd"],
+        kind: HookKind::Runtime,
+    },
+    Hook {
+        name: "archiso_pxe_nfs",
+        description: "Archiso PXE over NFS",
+        depends: &["archiso_pxe_common"],
+        required_modules: &[],
+        kind: HookKind::Runtime,
+    },
     // Install hooks (upstream install/*)
-    Hook { name: "archiso_kms", description: "Archiso kernel mode setting helpers", depends: &[], required_modules: &[], kind: HookKind::Install },
+    Hook {
+        name: "archiso_kms",
+        description: "Archiso kernel mode setting helpers",
+        depends: &[],
+        required_modules: &[],
+        kind: HookKind::Install,
+    },
 ];
 
 /// Look up a built-in hook by name.
@@ -89,7 +140,9 @@ pub fn resolve_order(requested: &[String]) -> Result<Vec<String>, HookError> {
             return Ok(());
         }
         if !visiting.insert(name.to_string()) {
-            return Err(HookError::ConfParse(format!("hook dependency cycle at {name}")));
+            return Err(HookError::ConfParse(format!(
+                "hook dependency cycle at {name}"
+            )));
         }
         if let Some(h) = hook(name) {
             for dep in h.depends {

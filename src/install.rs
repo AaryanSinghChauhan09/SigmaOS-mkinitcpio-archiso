@@ -102,7 +102,12 @@ pub fn plan_installs(ctx: &InstallContext) -> Result<InstallPlan, HookError> {
         requested = REQUIRED_HOOKS.iter().map(|s| s.to_string()).collect();
     }
     if ctx.pxe_enabled {
-        for h in ["archiso_pxe_common", "archiso_pxe_http", "archiso_pxe_nbd", "archiso_pxe_nfs"] {
+        for h in [
+            "archiso_pxe_common",
+            "archiso_pxe_http",
+            "archiso_pxe_nbd",
+            "archiso_pxe_nfs",
+        ] {
             if !requested.iter().any(|r| r == h) {
                 requested.push(h.to_string());
             }
@@ -148,10 +153,7 @@ fn install_hook_name(name: &str) -> String {
 
 /// Validate that a built initramfs image contains the required archiso hooks
 /// and storage modules (mirrors `customize_airootfs.sh` checks).
-pub fn validate_initramfs(
-    image_path: &Path,
-    plan: &InstallPlan,
-) -> Result<Vec<String>, HookError> {
+pub fn validate_initramfs(image_path: &Path, plan: &InstallPlan) -> Result<Vec<String>, HookError> {
     let mut failures = Vec::new();
     // Extract the image (cpio.gz) and check for hook + module entries.
     // Uses `lsinitcpio`-style inspection via the `lsinitramfs` tool when
