@@ -1,6 +1,6 @@
 # SigmaOS-mkinitcpio-archiso
 
-SigmaOS mkinitcpio-archiso component (Arch Linux inspired)
+SigmaOS mkinitcpio-archiso component (SigmaOS inspired)
 
 - **Category:** System Services
 - **Engine:** init_system
