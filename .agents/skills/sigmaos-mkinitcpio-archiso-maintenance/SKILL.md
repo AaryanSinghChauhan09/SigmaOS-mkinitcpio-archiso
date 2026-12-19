@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mkinitcpio-archiso-maintenance
-description: Maintain SigmaOS-mkinitcpio-archiso (system): SigmaOS mkinitcpio-archiso component (SigmaOS inspired)
+description: "Maintain SigmaOS-mkinitcpio-archiso (system): SigmaOS mkinitcpio-archiso component (SigmaOS inspired)"
 ---
 
 # SigmaOS-mkinitcpio-archiso Maintenance & Parity Skill
