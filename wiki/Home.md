@@ -1,6 +1,6 @@
 # SigmaOS-mkinitcpio-archiso
 
-SigmaOS mkinitcpio-archiso component (SigmaOS inspired)
+mkinitcpio.conf parsing.
 
 ## Overview
 
