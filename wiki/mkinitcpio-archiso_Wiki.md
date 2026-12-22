@@ -4,7 +4,7 @@ SigmaOS mkinitcpio-archiso component (SigmaOS inspired)
 
 ## Component contract
 
-- **Provides:** mkinitcpio-hooks, initramfs-planner, iso-boot-hooks
+- **Provides:** `mkinitcpio-hooks`, `initramfs-planner`, `iso-boot-hooks`
 - **Maturity:** Implemented
 - **Language:** rust
 
