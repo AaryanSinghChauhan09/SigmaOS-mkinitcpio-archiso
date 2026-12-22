@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS mkinitcpio-archiso component (SigmaOS inspired)
+- **Description:** mkinitcpio.conf parsing
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-mkinitcpio-archiso` · Version `0.1.0` · Kind `init_system` · Category `System Services`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
